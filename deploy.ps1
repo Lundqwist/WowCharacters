@@ -1,11 +1,11 @@
-# Publishes the site and copies it to the NAS (Z: = \\LUNARBASE\docker).
+# Publishes the site and copies it to the NAS (Q: = \\LUNARBASE\docker).
 # Afterwards restart the "wowcharacters" project in DSM Container Manager.
-# The character list and stories in Z:\wowcharacters\data and the .env file are never touched.
+# The character list and stories in Q:\wowcharacters\data and the .env file are never touched.
 
 $ErrorActionPreference = 'Stop'
-$target = 'Z:\wowcharacters'
+$target = 'Q:\wowcharacters'
 
-if (-not (Test-Path 'Z:\')) { throw 'Drive Z: (\\LUNARBASE\docker) is not mapped.' }
+if (-not (Test-Path 'Q:\')) { throw 'Drive Q: (\\LUNARBASE\docker) is not mapped.' }
 
 $publish = "$PSScriptRoot\publish"
 if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }

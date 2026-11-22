@@ -25,7 +25,7 @@ an hour, and the character's story.
 
 ## Adding characters and stories
 
-Everything lives in the data folder (`Z:\wowcharacters\data` on the NAS, `data\` when run locally),
+Everything lives in the data folder (`Q:\wowcharacters\data` on the NAS, `data\` when run locally),
 which deploys never touch. Changes show at once; no restart needed.
 
 `characters.json`:
@@ -85,7 +85,7 @@ ASP.NET Core 8 minimal API (`Program.cs`, `Armory.cs`, `Characters.cs`) and plai
 passes `/wowcharacters/...` on to it, so the pages only use relative addresses.
 
 Blizzard API client (develop.battle.net, OAuth2 client credentials): `BLIZZARD_CLIENT_ID` and
-`BLIZZARD_CLIENT_SECRET`, in `Z:\wowcharacters\.env` (see `deploy\.env.example`). Without them only the
+`BLIZZARD_CLIENT_SECRET`, in `Q:\wowcharacters\.env` (see `deploy\.env.example`). Without them only the
 character names and stories are shown.
 
 ## Local run

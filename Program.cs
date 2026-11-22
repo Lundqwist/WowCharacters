@@ -6,7 +6,7 @@
 //   /forever/chapter.html?c=name-surname&n=2  one chapter of a character's story
 //
 // Which characters are shown: data/characters.json. Their stories: data/stories/<game>/<name>/001.md, 002.md...
-// Both live in the data folder (Z:\wowcharacters\data on the NAS) and are never touched by deploys.
+// Both live in the data folder (Q:\wowcharacters\data on the NAS) and are never touched by deploys.
 // The lundqwist.se site passes /wowcharacters/... on to this app, which runs with PathBase=/wowcharacters,
 // so the pages only use relative addresses.
 
