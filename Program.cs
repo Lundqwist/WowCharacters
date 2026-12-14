@@ -21,6 +21,8 @@ store.EnsureCreated();
 builder.Services.AddSingleton(store);
 builder.Services.AddSingleton<Armory>();
 builder.Services.AddSingleton<Crafting>();
+// For Wowhead's icons on the Crafting page (/api/icon/...)
+builder.Services.AddHttpClient("icons", client => client.Timeout = TimeSpan.FromSeconds(10));
 
 var app = builder.Build();
 
@@ -222,6 +224,39 @@ app.MapGet("/api/{game}/chapter", (string game, string c, int n, CharacterStore 
         previous = i > 0 ? new { number = chapters[i - 1].Number, title = chapters[i - 1].Title } : null,
         next = i < chapters.Count - 1 ? new { number = chapters[i + 1].Number, title = chapters[i + 1].Title } : null,
     });
+});
+
+// The small item and spell icons on the Crafting page. They come from Wowhead (wow.zamimg.com), but this
+// app fetches each one once and keeps it in data/icon-cache, so visitors' browsers never contact Wowhead
+// for them. Only Wowhead's own icon names are accepted (lowercase letters, digits, _ and -).
+var iconCache = Path.Combine(dataDir, "icon-cache");
+Directory.CreateDirectory(iconCache);
+app.MapGet("/api/icon/{name}", async (string name, IHttpClientFactory http, HttpResponse response) =>
+{
+    name = name.ToLowerInvariant();
+    if (!System.Text.RegularExpressions.Regex.IsMatch(name, "^[a-z0-9_-]{1,100}$")) return Results.NotFound();
+
+    var file = Path.Combine(iconCache, name + ".jpg");
+    if (!File.Exists(file))
+    {
+        try
+        {
+            using var answer = await http.CreateClient("icons").GetAsync($"https://wow.zamimg.com/images/wow/icons/small/{name}.jpg");
+            if (!answer.IsSuccessStatusCode) return Results.NotFound();
+            var bytes = await answer.Content.ReadAsByteArrayAsync();
+            // Written under a temporary name first, so a half-written file is never served
+            var temp = file + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            await File.WriteAllBytesAsync(temp, bytes);
+            File.Move(temp, file, overwrite: true);
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
+        {
+            return Results.StatusCode(StatusCodes.Status502BadGateway);
+        }
+    }
+    // An icon never changes
+    response.Headers.CacheControl = "public, max-age=2592000, immutable";
+    return Results.File(file, "image/jpeg");
 });
 
 app.Map("/api/{**rest}", () => Results.NotFound());

@@ -22,6 +22,9 @@
     </div>
   </header>
 
+  <!-- Wowhead's tooltips, loaded only after a click (js/common.js) -->
+  <aside id="wowhead-consent" class="wowhead-consent notice" aria-label="Wowhead tooltips" data-iconize-links="true"></aside>
+
   <main id="character">
     <p class="muted">Loading…</p>
   </main>
@@ -30,9 +33,6 @@
     Character information from Blizzard's Armory. World of Warcraft is a trademark of Blizzard Entertainment; this is a fan page.
   </footer>
   <script src="../js/common.js"></script>
-  <!-- Wowhead's tooltip script: shows the item when hovering a gear link -->
-  <script>const whTooltips = { colorLinks: false, iconizeLinks: true, renameLinks: false };</script>
-  <script src="https://wow.zamimg.com/widgets/power.js" defer></script>
   <script src="../js/character.js"></script>
 </body>
 </html>

@@ -23,6 +23,12 @@ Each character page shows what the Armory knows (picture, level, race, class, gu
 gear with Wowhead tooltips, professions), read live from Blizzard's official API and kept in memory for
 an hour, and the character's story.
 
+Wowhead's tooltips are off until the visitor turns them on: `wowheadTooltips()` in `js/common.js` shows a
+notice above the page (`<aside id="wowhead-consent">`) and loads Wowhead's `power.js` only after a click on
+*Show tooltips* (this page) or *Always show tooltips* (remembered in local storage, *Turn off* forgets
+it). The crafting page's icons come through this app instead: `GET /api/icon/{name}` fetches a Wowhead
+icon once and keeps it in `data/icon-cache`, so a visitor's browser never contacts Wowhead for them.
+
 ## Adding characters and stories
 
 Everything lives in the data folder (`Q:\wowcharacters\data` on the NAS, `data\` when run locally),

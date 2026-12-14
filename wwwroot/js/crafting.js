@@ -4,7 +4,8 @@
 
 const ARMORY = 'https://worldofwarcraft.blizzard.com/en-gb/forever/eu/armory/character/'
 const WOWHEAD = 'https://www.wowhead.com/forever/'
-const ICONS = 'https://wow.zamimg.com/images/wow/icons/small/'
+// Icons come through this app (/api/icon/...), which keeps a copy of Wowhead's; see Program.cs
+const ICONS = '../api/icon/'
 const QUALITY = ['#9d9d9d', '#ffffff', '#1eff00', '#3d9bff', '#c069ff', '#ff8000']
 const SOURCES = { 2: 'drop', 4: 'quest', 5: 'vendor' }
 const MAX_SKILL = 300
@@ -14,7 +15,7 @@ const root = document.getElementById('crafting')
 
 // Categories A-Z, with the catch-all "Other" last
 const byCategory = (a, b) => (a === 'Other') - (b === 'Other') || a.localeCompare(b)
-const icon = (name) => name && el('img', { class: 'wow-icon', src: `${ICONS}${name}.jpg`, alt: '', loading: 'lazy', width: 18, height: 18 })
+const icon = (name) => name && el('img', { class: 'wow-icon', src: `${ICONS}${name}`, alt: '', loading: 'lazy', width: 18, height: 18 })
 const wowLink = (path, color, ...children) =>
   el('a', { href: WOWHEAD + path, target: '_blank', rel: 'noopener', style: `color:${color || '#fff'}` }, ...children)
 
